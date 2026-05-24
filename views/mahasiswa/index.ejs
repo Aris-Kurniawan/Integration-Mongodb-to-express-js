@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+
+    <div class="page-header">
+        <h1>Data Mahasiswa</h1>
+        <!-- Form Tambah Cepat -->
+        <form action="/mahasiswa" method="POST" style="display: flex; gap: 10px;">
+            <input type="text" name="NIM" placeholder="NIM" class="form-control" style="width: 150px; padding: 8px;"
+                required>
+            <input type="text" name="nama" placeholder="Nama Mahasiswa" class="form-control"
+                style="width: 200px; padding: 8px;" required>
+            <input type="text" name="jurusan" placeholder="Jurusan" class="form-control"
+                style="width: 150px; padding: 8px;" required>
+            <button type="submit" class="btn btn-primary">+ Add New</button>
+        </form>
+    </div>
+
+    <div class="list-header">
+        <div class="col-1">NRP</div>
+        <div class="col-2">NAMA MAHASISWA</div>
+        <div class="col-2">MATKUL</div>
+        <div class="col-action">ACTIONS</div>
+    </div>
+
+    <% if (mahasiswas.length> 0) { %>
+        <% mahasiswas.forEach(mhs=> { %>
+            <div class="list-item">
+                <div class="col-1 item-title">
+                    <%= mhs.nrp %>
+                </div>
+                <div class="col-2">
+                    <div class="item-title">
+                        <%= mhs.nama %>
+                    </div>
+                </div>
+                <div class="col-2 item-sub">
+                    <%= mhs.matkul %>
+                </div>
+                <div class="col-action">
+                    <a href="/mahasiswa/edit/<%= mhs._id %>" class="btn btn-primary">
+                        <span style="margin-right: 5px;">+</span> Edit Data
+                    </a>
+                    <form action="/mahasiswa/delete/<%= mhs._id %>" method="POST" style="margin: 0;">
+                        <button type="submit" class="btn btn-icon-only" onclick="return confirm('Hapus data ini?');">
+                            ✕
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <% }) %>
+                <% } else { %>
+                    <div class="empty-state">
+                        Belum ada data mahasiswa terdaftar.
+                    </div>
+                    <% } %>
+                        <%- include('../partials/footer') %>

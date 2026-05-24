@@ -1,0 +1,49 @@
+<%- include('../partials/header') %>
+
+    <div class="page-header">
+        <h1>Data Mata Kuliah</h1>
+        <!-- Form Tambah Cepat -->
+        <form action="/matkul" method="POST" style="display: flex; gap: 10px;">
+            <input type="text" name="nama_mk" placeholder="Nama Mata Kuliah" class="form-control"
+                style="width: 250px; padding: 8px;" required>
+            <input type="text" name="dosen" placeholder="Nama Dosen Pengajar" class="form-control"
+                style="width: 250px; padding: 8px;" required>
+            <button type="submit" class="btn btn-primary">+ Add New</button>
+        </form>
+    </div>
+
+    <div class="list-header">
+        <div class="col-2">NAMA MATA KULIAH</div>
+        <div class="col-2">DOSEN PENGAJAR</div>
+        <div class="col-action">ACTIONS</div>
+    </div>
+
+    <% if (matkuls.length> 0) { %>
+        <% matkuls.forEach(mk=> { %>
+            <div class="list-item">
+                <div class="col-2">
+                    <div class="item-title">
+                        <%= mk.nama_mk %>
+                    </div>
+                </div>
+                <div class="col-2 item-sub">
+                    <%= mk.dosen %>
+                </div>
+                <div class="col-action">
+                    <a href="/matkul/edit/<%= mk._id %>" class="btn btn-primary">
+                        <span style="margin-right: 5px;">+</span> Edit Data
+                    </a>
+                    <form action="/matkul/delete/<%= mk._id %>" method="POST" style="margin: 0;">
+                        <button type="submit" class="btn btn-icon-only" onclick="return confirm('Hapus data ini?');">
+                            ✕
+                        </button>
+                    </form>
+                </div>
+            </div>
+            <% }) %>
+                <% } else { %>
+                    <div class="empty-state">
+                        Belum ada data mata kuliah terdaftar.
+                    </div>
+                    <% } %>
+                        <%- include('../partials/footer') %>
