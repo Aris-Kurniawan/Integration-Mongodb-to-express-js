@@ -3,16 +3,16 @@ const mongoose = require('mongoose');
 
 // Membuat Blueprint (Cetakan) aturan data Dosen
 const DosenSchema = new mongoose.Schema({
-    NIDN: {
+    nip: {
         type: String,
         required: [true, 'NIP dosen wajib diisi'],
-        unique: true // NRP tidak boleh ada yang sama di database
+        unique: true // NIP tidak boleh ada yang sama di database
     },
     nama: {
         type: String,
         required: [true, 'Nama dosen wajib diisi']
     },
-    prodi: {
+    matkul: {
         type: String,
         required: [true, 'Matkul wajib diisi']
     }

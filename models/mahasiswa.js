@@ -1,21 +1,25 @@
+// Mengimpor mongoose untuk membuat cetakan data (Schema)
 const mongoose = require('mongoose');
 
+// Membuat Blueprint (Cetakan) aturan data Mahasiswa
 const MahasiswaSchema = new mongoose.Schema({
-    NIM: {
+    nrp: {
         type: String,
-        required: [true, 'NIM wajib diisi'],
-        unique: true
+        required: [true, 'NRP mahasiswa wajib diisi'],
+        unique: true // NRP tidak boleh ada yang sama di database
     },
     nama: {
         type: String,
-        required: [true, 'Nama wajib diisi']
+        required: [true, 'Nama mahasiswa wajib diisi']
     },
-    jurusan: {
+    matkul: {
         type: String,
-        required: [true, 'Jurusan wajib diisi']
+        required: [true, 'Program Studi wajib diisi']
     }
 }, {
+    // Mongoose akan otomatis membuat field 'createdAt' dan 'updatedAt'
     timestamps: true
 });
 
-module.exports = mongoose.model('mahasiswa', MahasiswaSchema, 'mahasiswa');
+// Mengubah Schema menjadi Model yang bisa dieksekusi (CRUD) dan mengekspornya
+module.exports = mongoose.model('Mahasiswa', MahasiswaSchema, 'mahasiswa');

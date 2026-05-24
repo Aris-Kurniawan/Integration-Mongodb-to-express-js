@@ -11,7 +11,7 @@ exports.getAllMatkul = async (req, res) => {
 
 exports.createMatkul = async (req, res) => {
     try {
-        await matkul.create(req.body);
+        await Matkul.create(req.body);
         res.redirect('/matkul');
     } catch (error) {
         res.status(400).send('Gagal menyimpan data: ' + error.message);
